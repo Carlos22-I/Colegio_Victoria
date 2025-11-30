@@ -1,9 +1,9 @@
-import { View, Text, TouchableOpacity, Alert, Image } from "react-native";
-import { useState } from "react";
-import { Link, router } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
-import Input from "../components/Input";
+import { Link, router } from "expo-router";
+import { useState } from "react";
+import { Alert, Image, Text, TouchableOpacity, View } from "react-native";
 import Button from "../components/Button";
+import Input from "../components/Input";
 import authStyles from "../styles/authStyles";
 
 export default function Login() {
@@ -11,15 +11,14 @@ export default function Login() {
   const [dni, setDni] = useState("");
 
   const handleLogin = () => {
-    // (Temporal) Luego se reemplaza con conexión al backend
-    if (usuario === "" || dni === "") {
-      Alert.alert("Error", "Completa todos los campos.");
-      return;
-    }
+  if (usuario === "" || dni === "") {
+    Alert.alert("Error", "Completa todos los campos.");
+    return;
+  }
 
-    // Simulación momentánea
-    router.push("/menu");
-  };
+  // Redirigir al HOME (menu)
+  router.push("/home");
+};
 
   return (
     <LinearGradient
