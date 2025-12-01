@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "AlquemixApp",
+    "slug": "alquemixapp",
+    "version": "1.0.0",
+
+    "orientacion": "portrait",
+
+    "icon": "./assets/icon.png",
+
+    "scheme": "alquemixapp",
+    "userInterfaceStyle": "light",
+
+    "newArchEnabled": true,
+
+    "ios": {
+      "supportsTablet": false
+    },
+
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": []
+    },
+
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-secure-store"
+    ],
+
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
