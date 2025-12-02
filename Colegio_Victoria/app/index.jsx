@@ -22,7 +22,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      console.log('🔐 Intentando login con backend real...');
+      console.log('🔐 Intentando login...');
       
       const response = await API.post('/auth/login', {
         username: usuario,
@@ -30,9 +30,14 @@ export default function Login() {
       });
 
       if (response.status === 200) {
-        console.log('✅ Login exitoso:', response.data);
+        // Verificar si es respuesta mock
+        const esMock = response.data.nombreUsuario === "demo";
         
-        // Guardar datos del usuario real
+        if (esMock) {
+          Alert.alert("Modo Demo", "Estás usando datos de demostración. El backend no está disponible.");
+        }
+        
+        // Guardar datos
         const userData = {
           id: response.data.id,
           nombres: response.data.nombres,
@@ -40,20 +45,18 @@ export default function Login() {
           nombreUsuario: response.data.nombreUsuario,
           rol: response.data.rol,
           dni: response.data.dni,
-          edad: response.data.edad
+          edad: response.data.edad,
+          esMock: esMock // Agregar flag para saber si es mock
         };
         
         await SecureStore.setItemAsync('userData', JSON.stringify(userData));
-        await SecureStore.setItemAsync('userId', userData.id.toString());
-        
-        console.log('💾 Datos guardados:', userData);
         
         Alert.alert("Éxito", `Bienvenido ${userData.nombres} ${userData.apellidos}`);
         router.replace("/home");
       }
     } catch (error) {
       console.error('❌ Login error:', error);
-      Alert.alert("Error", error.response?.data || "Error en el login");
+      Alert.alert("Error", "No se pudo conectar al servidor");
     } finally {
       setLoading(false);
     }

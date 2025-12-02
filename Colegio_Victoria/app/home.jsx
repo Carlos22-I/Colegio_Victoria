@@ -13,6 +13,8 @@ import {
   View
 } from 'react-native';
 
+import OfflineBanner from '../components/OfflineBanner';
+
 const { width } = Dimensions.get('window');
 
 const menuItems = [
@@ -84,6 +86,7 @@ export default function Home() {
     return (
       <LinearGradient colors={["#05A42E", "#052450"]} style={styles.container}>
         <SafeAreaView style={styles.safeArea}>
+            <OfflineBanner /> {/* ← Agrega esta línea */}
           <View style={styles.loadingContainer}>
             <Text style={styles.loadingText}>Cargando...</Text>
           </View>

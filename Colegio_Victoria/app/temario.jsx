@@ -13,6 +13,7 @@ import {
   View
 } from 'react-native';
 import API from '../app/services/api';
+import OfflineBanner from '../components/OfflineBanner';
 
 export default function TemarioScreen() {
   const [topics, setTopics] = useState([]);
@@ -75,6 +76,7 @@ export default function TemarioScreen() {
     return (
       <LinearGradient colors={["#05A42E", "#052450"]} style={styles.container}>
         <SafeAreaView style={styles.safeArea}>
+          <OfflineBanner /> {/* ← Agrega esta línea */}
           <View style={styles.loadingContainer}>
             <Text style={styles.loadingText}>Cargando temas...</Text>
           </View>

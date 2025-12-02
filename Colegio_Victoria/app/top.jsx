@@ -2,15 +2,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as SecureStore from 'expo-secure-store';
 import { useEffect, useState } from 'react';
 import {
-    Image,
-    Platform,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View
+  Image,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View
 } from 'react-native';
 import API from '../app/services/api'; // ✅ AGREGAR ESTE IMPORT
+import OfflineBanner from '../components/OfflineBanner';
 
 // Datos mock del ranking - temporal hasta conectar con backend
 const mockTopUsers = [
@@ -78,7 +79,7 @@ export default function TopScreen() {
   return (
     <LinearGradient colors={["#05A42E", "#052450"]} style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        
+        <OfflineBanner /> {/* ← Agrega esta línea */}
         {/* Header con Logo */}
         <View style={styles.header}>
           <Image
